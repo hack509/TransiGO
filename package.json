@@ -1,0 +1,23 @@
+{
+  "name": "transigo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TransiGo frontend asset pipeline (Tailwind CSS + vendored htmx/Alpine/Chart.js/Lucide).",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/input.css -o ./static/css/main.css --minify",
+    "watch:css": "tailwindcss -i ./assets/input.css -o ./static/css/main.css --watch",
+    "build:vendor": "node scripts/build-vendor.js",
+    "build:icons": "node scripts/build-icons.js",
+    "build": "npm run build:vendor && npm run build:icons && npm run build:css"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/cli": "^4.1.0"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.0",
+    "chart.js": "^4.4.0",
+    "htmx.org": "^2.0.0",
+    "lucide-static": "^0.469.0"
+  }
+}

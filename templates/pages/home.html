@@ -1,0 +1,335 @@
+{% extends 'layouts/landing.html' %}
+{% load static lucide ui_extras %}
+
+{% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}
+{% block meta_description %}Réservez votre taxi en quelques clics et déplacez-vous en toute sérénité avec {{ SITE_NAME }}, partout en Haïti, 24h/24 et 7j/7.{% endblock %}
+
+{% comment %}
+  Le visuel du hero est le Largest Contentful Paint de la page : on le précharge
+  dans la variante réellement utilisée par le CSS à chaque largeur d'écran.
+{% endcomment %}
+{% block preload %}
+<link rel="preload" as="image" href="{% static 'images/hero.webp' %}" type="image/webp" media="(min-width: 1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="{% static 'images/hero-sm.webp' %}" type="image/webp" media="(max-width: 1023px)" fetchpriority="high">
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .hero-bg {
+    --hero-img: image-set(
+      url("{% static 'images/hero.webp' %}") type("image/webp"),
+      url("{% static 'images/hero.png' %}") type("image/png")
+    );
+    --hero-img-sm: image-set(
+      url("{% static 'images/hero-sm.webp' %}") type("image/webp"),
+      url("{% static 'images/hero.png' %}") type("image/png")
+    );
+  }
+</style>
+{% endblock %}
+
+{% block schema_org %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{ SITE_NAME }}",
+  "description": "Plateforme de réservation de taxis en Haïti.",
+  "telephone": "{{ SUPPORT_PHONE }}",
+  "email": "{{ CONTACT_EMAIL }}",
+  "url": "https://{{ SITE_DOMAIN }}",
+  "sameAs": ["{{ SOCIAL_LINKS.facebook }}", "{{ SOCIAL_LINKS.instagram }}", "{{ SOCIAL_LINKS.twitter }}"]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+{% comment %}
+  Le visuel hero.png est posé en background-image (image-set WebP + fallback
+  PNG, cf. .hero-bg dans static/src/input.css). Le contenu reste cantonné à la
+  colonne de gauche pour ne jamais recouvrir le véhicule.
+{% endcomment %}
+<section
+  class="hero-bg relative isolate flex min-h-[44rem] items-start overflow-hidden lg:min-h-[46rem] lg:items-center"
+  aria-labelledby="hero-title"
+>
+  <div class="hero-scrim absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  {# Sous 1024 px, la marge basse laisse apparaître le bas du visuel sous la carte stats #}
+  <div class="mx-auto w-full max-w-7xl px-6 pt-28 pb-32 sm:pb-40 lg:px-8 lg:pt-40 lg:pb-24">
+
+    <span class="section-eyebrow animate-fade-up gap-2">
+      {% lucide 'car' 'w-3.5 h-3.5' %}
+      Déplacement facile, rapide et sécurisé
+    </span>
+
+    <h1
+      id="hero-title"
+      class="animate-fade-up mt-6 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-text [animation-delay:100ms] sm:text-5xl lg:text-6xl xl:text-7xl"
+    >
+      Votre trajet,<br>
+      <span class="bg-gradient-to-r from-brand-orange to-brand-orange-dark bg-clip-text text-transparent">
+        Notre priorité
+      </span>
+    </h1>
+
+    <p class="animate-fade-up mt-6 max-w-md text-lg text-brand-text-secondary [animation-delay:200ms]">
+      Réservez votre taxi en quelques clics et déplacez-vous en toute sérénité avec {{ SITE_NAME }}.
+    </p>
+
+    <div class="animate-fade-up mt-8 flex flex-col gap-4 [animation-delay:300ms] sm:flex-row sm:flex-wrap">
+      <a href="#reserver" class="btn-primary w-full sm:w-auto">
+        Réserver maintenant
+        {% lucide 'arrow-right' 'w-4 h-4' %}
+      </a>
+      <a href="#comment-ca-marche" class="btn-outline-orange w-full sm:w-auto">
+        {% lucide 'play' 'w-4 h-4' %}
+        Voir comment ça marche
+      </a>
+    </div>
+
+    <div class="animate-fade-scale mt-12 max-w-[38rem] [animation-delay:450ms] lg:mt-16">
+      {% include 'components/stats_bar.html' with stats=site_stats %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉSERVATION ============ -->
+<section id="reserver" class="scroll-mt-24 py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+
+    <div>
+      <span class="section-eyebrow">Réservation</span>
+      <h2 class="mt-4 text-3xl font-bold text-brand-text sm:text-4xl">Réservez votre course</h2>
+      <p class="mt-4 max-w-md text-brand-text-secondary">
+        Indiquez votre trajet, choisissez votre véhicule et votre mode de paiement.
+        Le prix vous est confirmé avant toute validation.
+      </p>
+
+      <ul class="mt-8 space-y-4">
+        <li class="flex items-start gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide 'banknote' 'w-4 h-4' %}
+          </span>
+          <span class="text-sm text-brand-text-secondary">Aucun frais caché : le tarif est connu à l'avance.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide 'shield-check' 'w-4 h-4' %}
+          </span>
+          <span class="text-sm text-brand-text-secondary">Chauffeurs vérifiés et trajets suivis en temps réel.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide 'clock' 'w-4 h-4' %}
+          </span>
+          <span class="text-sm text-brand-text-secondary">Disponible 24h/24 et 7j/7, partout en Haïti.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div x-data="{ submitted: false }" class="card p-6 shadow-[0_8px_40px_rgba(31,41,55,0.10)] lg:p-8">
+      <template x-if="!submitted">
+        <form @submit.prevent="submitted = true" class="space-y-4" aria-label="Réserver une course">
+          <h3 class="text-lg font-bold text-brand-text">Réserver une course</h3>
+
+          <div>
+            <label for="booking-depart" class="mb-1.5 block text-sm text-brand-text-secondary">Lieu de départ</label>
+            <div class="relative">
+              {% lucide 'map-pin' 'w-4 h-4 text-brand-orange absolute left-4 top-1/2 -translate-y-1/2' %}
+              <input id="booking-depart" type="text" class="form-input pl-10" placeholder="Ma position actuelle" value="Ma position actuelle">
+            </div>
+          </div>
+
+          <div>
+            <label for="booking-destination" class="mb-1.5 block text-sm text-brand-text-secondary">Destination</label>
+            <div class="relative">
+              {% lucide 'navigation' 'w-4 h-4 text-brand-orange absolute left-4 top-1/2 -translate-y-1/2' %}
+              <input id="booking-destination" type="text" class="form-input pl-10" placeholder="Où allez-vous ?" required>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="booking-vehicle" class="mb-1.5 block text-sm text-brand-text-secondary">Type de véhicule</label>
+              <select id="booking-vehicle" class="form-input">
+                <option>Taxi rapide</option>
+                <option>Interurbain</option>
+                <option>Livraison express</option>
+                <option>Chauffeur privé</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="booking-payment" class="mb-1.5 block text-sm text-brand-text-secondary">Mode de paiement</label>
+              <select id="booking-payment" class="form-input">
+                <option>Espèces</option>
+                <option>Carte bancaire</option>
+                <option>Mobile Money</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary w-full">Voir le prix estimé</button>
+        </form>
+      </template>
+
+      <template x-if="submitted">
+        <div class="flex flex-col items-center gap-3 py-6 text-center">
+          {% lucide 'circle-check' 'w-10 h-10 text-brand-success' %}
+          <p class="font-medium text-brand-text">Presque prêt·e !</p>
+          <p class="text-sm text-brand-text-secondary">
+            L'estimation et la réservation en ligne seront disponibles dès l'ouverture des comptes. Inscrivez-vous pour être averti·e.
+          </p>
+          <a href="{% url 'accounts:register' %}" class="btn-primary mt-2 w-full">S'inscrire</a>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section id="comment-ca-marche" class="scroll-mt-24 bg-brand-gray-light py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Simple et rapide</span>
+      <h2 class="mt-4 text-3xl font-bold text-brand-text sm:text-4xl">Comment ça marche</h2>
+      <p class="mt-4 text-brand-text-secondary">Quatre étapes suffisent pour arriver à destination.</p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {% for step in comment_ca_marche_steps %}
+        <div class="relative">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-orange text-lg font-bold text-white shadow-lg shadow-orange-200">
+            {{ forloop.counter }}
+          </div>
+          <h3 class="mt-5 text-lg font-semibold text-brand-text">{{ step.title }}</h3>
+          <p class="mt-2 text-sm text-brand-text-secondary">{{ step.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="scroll-mt-24 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Nos services</span>
+      <h2 class="mt-4 text-3xl font-bold text-brand-text sm:text-4xl">Un trajet pour chaque besoin</h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for service in services %}
+        <div class="card group p-6 transition-transform duration-200 hover:-translate-y-1">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-brand-orange transition-colors group-hover:bg-brand-orange group-hover:text-white">
+            {% lucide service.icon 'w-6 h-6' %}
+          </div>
+          <h3 class="mt-5 font-semibold text-brand-text">{{ service.title }}</h3>
+          <p class="mt-2 text-sm text-brand-text-secondary">{{ service.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI CHOISIR TRANSIGO ============ -->
+<section class="bg-brand-gray-light py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Nos engagements</span>
+      <h2 class="mt-4 text-3xl font-bold text-brand-text sm:text-4xl">Pourquoi choisir {{ SITE_NAME }}</h2>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {% for feature in why_choose_us %}
+        <div class="flex gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-orange shadow-sm">
+            {% lucide feature.icon 'w-5 h-5' %}
+          </div>
+          <div>
+            <h3 class="font-semibold text-brand-text">{{ feature.title }}</h3>
+            <p class="mt-1 text-sm text-brand-text-secondary">{{ feature.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP DOWNLOAD TEASER ============ -->
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-orange to-brand-orange-dark px-8 py-14 text-center shadow-xl lg:px-16">
+      <span class="badge bg-white/15 text-white">Bientôt disponible</span>
+      <h2 class="mx-auto mt-4 max-w-xl text-3xl font-bold text-white sm:text-4xl">
+        Téléchargez bientôt l'application {{ SITE_NAME }}
+      </h2>
+      <p class="mx-auto mt-4 max-w-md text-white/85">
+        Réservez, suivez votre chauffeur et payez, le tout depuis votre poche. Disponible prochainement sur iOS et Android.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <span class="btn-ghost">
+          {% lucide 'smartphone' 'w-5 h-5' %}
+          Bientôt sur l'App Store
+        </span>
+        <span class="btn-ghost">
+          {% lucide 'download' 'w-5 h-5' %}
+          Bientôt sur Google Play
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVIS CLIENTS ============ -->
+<section class="bg-brand-gray-light py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Avis clients</span>
+      <h2 class="mt-4 text-3xl font-bold text-brand-text sm:text-4xl">Ils nous font confiance</h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for testimonial in testimonials %}
+        {% include 'components/testimonial_card.html' with name=testimonial.name role=testimonial.role quote=testimonial.quote rating=testimonial.rating initials=testimonial.initials %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="scroll-mt-24 py-20 lg:py-28">
+  <div class="mx-auto max-w-3xl px-6 lg:px-8">
+    <div class="text-center">
+      <span class="section-eyebrow">Questions fréquentes</span>
+      <h2 class="mt-4 text-3xl font-bold text-brand-text sm:text-4xl">FAQ</h2>
+    </div>
+
+    <div class="mt-12 space-y-4">
+      {% for item in faq_items %}
+        {% include 'components/accordion_item.html' with question=item.question answer=item.answer %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="pb-20 lg:pb-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="flex flex-col items-center gap-6 rounded-[2.5rem] border border-gray-100 bg-white p-10 text-center shadow-[0_2px_20px_rgba(31,41,55,0.06)] lg:flex-row lg:justify-between lg:text-left">
+      <div>
+        <h2 class="text-2xl font-bold text-brand-text sm:text-3xl">Prêt·e à partir avec {{ SITE_NAME }} ?</h2>
+        <p class="mt-2 text-brand-text-secondary">Créez votre compte en quelques secondes et réservez votre première course.</p>
+      </div>
+      <a href="{% url 'accounts:register' %}" class="btn-primary shrink-0">
+        S'inscrire gratuitement
+        {% lucide 'chevron-right' 'w-4 h-4' %}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% comment %}
+  Carte flottante de statistiques — 4 colonnes séparées par des filets.
+  Usage : {% include 'components/stats_bar.html' with stats=site_stats %}
+  Chaque entrée attend les clés : icon, value, label.
+{% endcomment %}
+{% load lucide %}
+<div class="card grid grid-cols-2 gap-px overflow-hidden bg-brand-gray p-0 shadow-[0_8px_40px_rgba(31,41,55,0.10)] sm:grid-cols-4">
+  {% for stat in stats %}
+    <div class="flex flex-col items-center gap-1.5 bg-white px-4 py-6 text-center sm:px-6">
+      <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+        {% lucide stat.icon 'w-5 h-5' %}
+      </div>
+      <p class="mt-1 text-2xl font-bold leading-none text-brand-text">{{ stat.value }}</p>
+      <p class="text-xs text-brand-text-secondary">{{ stat.label }}</p>
+    </div>
+  {% endfor %}
+</div>

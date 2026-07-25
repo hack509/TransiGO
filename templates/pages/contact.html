@@ -1,0 +1,54 @@
+{% extends 'layouts/landing.html' %}
+{% load lucide %}
+
+{% block title %}Contact — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Contactez l'équipe {{ SITE_NAME }} pour toute question, demande de support ou envie de devenir chauffeur partenaire.{% endblock %}
+
+{% block content %}
+
+{% include 'components/page_header.html' with eyebrow='Contact' title='Parlons de votre projet' subtitle="Une question, un problème, une envie de devenir chauffeur partenaire ? Notre équipe vous répond rapidement." %}
+
+<section class="py-20 lg:py-28">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-5 lg:px-8">
+
+    <div class="lg:col-span-2">
+      <h2 class="text-xl font-semibold text-brand-text">Nos coordonnées</h2>
+      <div class="mt-6 space-y-5">
+        <div class="flex items-start gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide 'phone' 'w-5 h-5' %}
+          </div>
+          <div>
+            <p class="font-medium text-brand-text">Téléphone</p>
+            <p class="text-sm text-brand-text-secondary">{{ SUPPORT_PHONE }}</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide 'mail' 'w-5 h-5' %}
+          </div>
+          <div>
+            <p class="font-medium text-brand-text">E-mail</p>
+            <p class="text-sm text-brand-text-secondary">{{ CONTACT_EMAIL }}</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide 'headphones' 'w-5 h-5' %}
+          </div>
+          <div>
+            <p class="font-medium text-brand-text">Support</p>
+            <p class="text-sm text-brand-text-secondary">Disponible 24h/24, 7j/7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-3">
+      {% include 'pages/_contact_form.html' %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Django
+db.sqlite3
+/staticfiles/
+/media/*
+!/media/.gitkeep
+.env
+
+# Node / Tailwind build output
+node_modules/
+/static/css/*.css
+/static/js/vendor/*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

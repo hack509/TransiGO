@@ -1,0 +1,22 @@
+{% extends 'layouts/landing.html' %}
+{% load lucide %}
+
+{% block title %}{{ page_title }} — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ page_description }}{% endblock %}
+
+{% block content %}
+<section class="flex min-h-[70vh] items-center justify-center px-6 pt-24">
+  <div class="card flex max-w-md flex-col items-center gap-4 p-10 text-center">
+    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-brand-orange">
+      {% lucide 'clock' 'w-7 h-7' %}
+    </div>
+    <span class="section-eyebrow">Bientôt disponible</span>
+    <h1 class="text-2xl font-bold text-brand-text">{{ page_title }}</h1>
+    <p class="text-brand-text-secondary">{{ page_description }}</p>
+    <div class="mt-2 flex flex-wrap justify-center gap-3">
+      <a href="{% url 'pages:home' %}" class="btn-secondary">Retour à l'accueil</a>
+      <a href="{% url 'pages:contact' %}" class="btn-primary">Nous contacter</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

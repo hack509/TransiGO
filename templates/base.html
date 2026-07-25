@@ -1,0 +1,52 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Réservez votre taxi en quelques clics avec {{ SITE_NAME }}. Déplacement facile, rapide et sécurisé, partout en Haïti, 24h/24.{% endblock %}">
+  <link rel="canonical" href="{% block canonical_url %}https://{{ SITE_DOMAIN }}{{ request.path }}{% endblock %}">
+
+  {# Open Graph #}
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Réservez votre taxi en quelques clics avec {{ SITE_NAME }}. Déplacement facile, rapide et sécurisé.{% endblock %}">
+  <meta property="og:url" content="https://{{ SITE_DOMAIN }}{{ request.path }}">
+  <meta property="og:image" content="{% block og_image %}https://{{ SITE_DOMAIN }}{% static 'images/og-cover.png' %}{% endblock %}">
+
+  {# Twitter Card #}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Réservez votre taxi en quelques clics avec {{ SITE_NAME }}.{% endblock %}">
+
+  {% block schema_org %}{% endblock %}
+
+  <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+  {% block preload %}{% endblock %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body
+  class="bg-white text-brand-text antialiased"
+  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-4 focus:left-4 focus:bg-white focus:px-4 focus:py-2 focus:rounded-xl focus:shadow-lg">
+    Aller au contenu principal
+  </a>
+
+  {% include 'components/toast.html' %}
+
+  {% block body %}{% endblock %}
+
+  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/vendor/alpine.min.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

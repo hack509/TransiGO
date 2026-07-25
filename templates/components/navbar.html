@@ -1,0 +1,68 @@
+{% load static lucide %}
+<header
+  x-data="{
+    scrolled: {% if transparent_navbar %}false{% else %}true{% endif %},
+    mobileOpen: false
+  }"
+  @scroll.window="{% if transparent_navbar %}scrolled = window.scrollY > 20{% endif %}"
+  :class="scrolled ? 'bg-white/95 backdrop-blur-sm shadow-[0_1px_12px_rgba(31,41,55,0.06)]' : 'bg-transparent'"
+  class="fixed inset-x-0 top-0 z-50 text-brand-text transition-colors duration-300"
+>
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8" aria-label="Navigation principale">
+    <a href="{% url 'pages:home' %}" class="flex items-center gap-1 text-xl font-bold tracking-tight text-brand-text">
+      <span class="inline-block h-4 w-1.5 -skew-x-12 bg-brand-orange"></span>
+      Transi<span class="text-brand-orange">Go</span><span class="text-brand-orange">.</span>
+    </a>
+
+    <div class="hidden items-center gap-8 text-sm font-medium lg:flex">
+      <a href="{% url 'pages:home' %}" class="hover:text-brand-orange transition-colors">Accueil</a>
+      <a href="{% url 'pages:home' %}#services" class="hover:text-brand-orange transition-colors">Services</a>
+      <a href="{% url 'pages:pricing' %}" class="hover:text-brand-orange transition-colors">Tarifs</a>
+      <a href="{% url 'pages:home' %}#comment-ca-marche" class="hover:text-brand-orange transition-colors">Comment ça fonctionne</a>
+      <a href="{% url 'pages:about' %}" class="hover:text-brand-orange transition-colors">À propos</a>
+      <a href="{% url 'pages:contact' %}" class="hover:text-brand-orange transition-colors">Contact</a>
+    </div>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href="{% url 'accounts:login' %}" class="btn-secondary px-5 py-2.5 text-sm">Se connecter</a>
+      <a href="{% url 'accounts:register' %}" class="btn-primary px-5 py-2.5 text-sm">S'inscrire</a>
+    </div>
+
+    <button
+      type="button"
+      class="text-brand-text lg:hidden"
+      @click="mobileOpen = !mobileOpen"
+      :aria-expanded="mobileOpen"
+      aria-controls="mobile-menu"
+      aria-label="Ouvrir le menu"
+    >
+      {% lucide 'menu' 'w-7 h-7' %}
+    </button>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    x-cloak
+    x-show="mobileOpen"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="border-t border-gray-100 bg-white px-6 py-4 shadow-lg lg:hidden"
+    @click.outside="mobileOpen = false"
+  >
+    <div class="flex flex-col gap-4 text-sm font-medium text-brand-text">
+      <a href="{% url 'pages:home' %}">Accueil</a>
+      <a href="{% url 'pages:home' %}#services">Services</a>
+      <a href="{% url 'pages:pricing' %}">Tarifs</a>
+      <a href="{% url 'pages:home' %}#comment-ca-marche">Comment ça fonctionne</a>
+      <a href="{% url 'pages:about' %}">À propos</a>
+      <a href="{% url 'pages:contact' %}">Contact</a>
+      <hr class="border-gray-100">
+      <a href="{% url 'accounts:login' %}" class="btn-secondary justify-center">Se connecter</a>
+      <a href="{% url 'accounts:register' %}" class="btn-primary justify-center">S'inscrire</a>
+    </div>
+  </div>
+</header>

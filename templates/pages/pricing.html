@@ -1,0 +1,42 @@
+{% extends 'layouts/landing.html' %}
+{% load lucide %}
+
+{% block title %}Tarifs — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Découvrez les tarifs {{ SITE_NAME }} : taxi rapide, interurbain, livraison express et chauffeur privé, à prix transparent.{% endblock %}
+
+{% block content %}
+
+{% include 'components/page_header.html' with eyebrow='Tarification' title='Des tarifs simples et transparents' subtitle="Le prix exact de votre course s'affiche avant chaque réservation. Les montants ci-dessous sont indicatifs, en dollars américains." %}
+
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for plan in pricing_plans %}
+        <div class="card relative flex flex-col p-6 {% if plan.featured %}ring-2 ring-brand-orange{% endif %}">
+          {% if plan.featured %}
+            <span class="badge absolute -top-3 left-6 bg-brand-orange text-white">Le plus demandé</span>
+          {% endif %}
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+            {% lucide plan.icon 'w-6 h-6' %}
+          </div>
+          <h3 class="mt-5 text-lg font-semibold text-brand-text">{{ plan.title }}</h3>
+          <p class="mt-1 text-sm text-brand-text-secondary">{{ plan.description }}</p>
+          <div class="mt-6 border-t border-gray-100 pt-6">
+            <p class="text-3xl font-bold text-brand-text">${{ plan.base_fare }}</p>
+            <p class="text-xs text-brand-text-secondary">prise en charge</p>
+            <p class="mt-3 text-sm text-brand-text-secondary">+ ${{ plan.per_km }} / km</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-12 flex flex-col items-center gap-4 rounded-2xl bg-brand-gray-light p-8 text-center">
+      <p class="text-brand-text-secondary">
+        Ces tarifs sont indicatifs et peuvent varier selon le trafic et la disponibilité. Le prix final est toujours confirmé avant votre réservation.
+      </p>
+      <a href="{% url 'accounts:register' %}" class="btn-primary">Créer un compte</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

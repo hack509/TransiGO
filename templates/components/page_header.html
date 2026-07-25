@@ -1,0 +1,10 @@
+{% comment %}
+  Usage: {% include 'components/page_header.html' with eyebrow='...' title='...' subtitle='...' %}
+{% endcomment %}
+<section class="bg-gradient-to-br from-brand-orange to-brand-orange-dark pt-32 pb-20">
+  <div class="mx-auto max-w-3xl px-6 text-center lg:px-8">
+    {% if eyebrow %}<span class="badge bg-white/15 text-white">{{ eyebrow }}</span>{% endif %}
+    <h1 class="mt-4 text-4xl font-bold text-white sm:text-5xl">{{ title }}</h1>
+    {% if subtitle %}<p class="mt-4 text-white/85">{{ subtitle }}</p>{% endif %}
+  </div>
+</section>

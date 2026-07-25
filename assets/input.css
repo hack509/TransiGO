@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Ce fichier est une source de build, volontairement hors de static/ (sinon
+   collectstatic tenterait de résoudre l'@import ci-dessus). Les chemins de
+   contenu sont donc relatifs à assets/. */
+@source "../templates/**/*.html";
+@source "../apps/**/*.py";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-orange: #FF6B00;
+  --color-brand-orange-dark: #E85D04;
+  --color-brand-red: #E63946;
+  --color-brand-white: #FFFFFF;
+  --color-brand-gray-light: #F8F9FA;
+  --color-brand-gray: #E5E7EB;
+  --color-brand-text: #1F2937;
+  --color-brand-text-secondary: #6B7280;
+  --color-brand-success: #22C55E;
+  --color-brand-error: #EF4444;
+
+  --radius-brand: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-brand-text);
+    background-color: var(--color-brand-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-orange);
+    outline-offset: 2px;
+  }
+
+  [x-cloak] {
+    display: none !important;
+  }
+}
+
+/* Defined with @utility (not @layer components) so these can be composed
+   with @apply below — Tailwind v4 only lets @apply reference real utilities. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 font-medium
+         transition-all duration-200 ease-out focus-visible:outline-none disabled:opacity-50
+         disabled:pointer-events-none;
+}
+
+@utility card {
+  @apply rounded-2xl bg-white shadow-[0_2px_20px_rgba(31,41,55,0.06)];
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+}
+
+@utility form-input {
+  @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-brand-text
+         placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:outline-none;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn text-white shadow-sm hover:shadow-lg hover:-translate-y-0.5;
+    background-color: var(--color-brand-orange);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-brand-orange-dark);
+  }
+
+  .btn-secondary {
+    @apply btn border border-gray-200 bg-white text-brand-text hover:border-gray-300 hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/10 text-white backdrop-blur-sm border border-white/30 hover:bg-white/20;
+  }
+
+  .form-input:focus {
+    --tw-ring-color: var(--color-brand-orange);
+  }
+
+  .section-eyebrow {
+    @apply badge bg-orange-50 text-brand-orange-dark;
+  }
+
+  /* Bouton secondaire du hero : blanc, bordure grise, hover orange léger. */
+  .btn-outline-orange {
+    @apply btn border border-gray-200 bg-white text-brand-text
+           hover:border-orange-200 hover:bg-orange-50 hover:text-brand-orange-dark
+           hover:-translate-y-0.5;
+  }
+}
+
+/* ==========================================================================
+   Hero — visuel de fond hero.png
+   Le WebP est servi en priorité via image-set(), le PNG d'origine restant le
+   fallback. Les URLs sont relatives à static/css/main.css, ce qui permet à
+   ManifestStaticFilesStorage de les réécrire en version hashée en production.
+   ========================================================================== */
+@layer components {
+  /* Les deux visuels sont injectés par le template via --hero-img / --hero-img-sm
+     (cf. bloc extra_head de pages/home.html). Les URLs passent ainsi par
+     {% static %}, seul moyen fiable d'obtenir le nom haché en production : le
+     minifieur CSS réécrit certains url() en chaînes nues, que le post-traitement
+     de Django ne sait pas résoudre. */
+  .hero-bg {
+    background-image: var(--hero-img);
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+  }
+
+  /* Sous 1024 px : variante allégée (23 Ko) et cadrage bas. */
+  @media (max-width: 1023px) {
+    .hero-bg {
+      background-image: var(--hero-img-sm, var(--hero-img));
+      background-position: center bottom;
+    }
+  }
+
+  /* Petits écrans : le recadrage « center » tomberait sur le ciel urbain et le
+     véhicule sortirait du champ. On décale horizontalement pour le garder
+     visible sous le bloc de texte. */
+  @media (max-width: 640px) {
+    .hero-bg {
+      background-position: 72% bottom;
+    }
+  }
+
+  /* Voile blanc garantissant le contraste AA du texte quel que soit le
+     recadrage de l'image (la zone claire se décale selon la largeur). */
+  .hero-scrim {
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.92) 38%,
+      rgba(255, 255, 255, 0.55) 52%,
+      rgba(255, 255, 255, 0) 68%
+    );
+  }
+
+  /* En dessous de 1024 px le texte passe au-dessus de l'image : le voile
+     devient vertical et s'efface plus tôt pour laisser respirer le véhicule. */
+  @media (max-width: 1023px) {
+    .hero-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.88) 42%,
+        rgba(255, 255, 255, 0.3) 64%,
+        rgba(255, 255, 255, 0) 78%
+      );
+    }
+  }
+}
+
+/* ==========================================================================
+   Animations d'entrée (CSS pur, sans dépendance JS)
+   ========================================================================== */
+@keyframes transigo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes transigo-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animate-fade-up {
+  animation: transigo-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility animate-fade-scale {
+  animation: transigo-fade-scale 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect de prefers-reduced-motion (WCAG 2.3.3) : le contenu reste visible,
+   seule l'animation est neutralisée. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-scale {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

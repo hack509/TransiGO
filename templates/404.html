@@ -1,0 +1,20 @@
+{% extends 'layouts/landing.html' %}
+{% load lucide %}
+
+{% block title %}Page introuvable — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="flex min-h-[70vh] items-center justify-center px-6 pt-24">
+  <div class="flex max-w-md flex-col items-center gap-4 text-center">
+    <p class="text-7xl font-bold text-brand-orange">404</p>
+    <h1 class="text-2xl font-bold text-brand-text">Cette page n'existe pas</h1>
+    <p class="text-brand-text-secondary">
+      Le lien que vous avez suivi est peut-être incorrect, ou la page a été déplacée.
+    </p>
+    <a href="{% url 'pages:home' %}" class="btn-primary mt-2">
+      {% lucide 'chevron-right' 'w-4 h-4 rotate-180' %}
+      Retour à l'accueil
+    </a>
+  </div>
+</section>
+{% endblock %}

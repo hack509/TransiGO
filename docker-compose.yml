@@ -1,0 +1,31 @@
+# Optional local infrastructure. The app runs fine without this (SQLite +
+# in-memory cache/Celery by default) — start these only once you want to
+# develop against real Postgres/Redis:
+#
+#   docker compose up -d
+#   # then set DATABASE_URL / REDIS_URL in .env to the values below
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: transigo
+      POSTGRES_USER: transigo
+      POSTGRES_PASSWORD: transigo
+    ports:
+      - "5432:5432"
+    volumes:
+      - transigo_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - transigo_redis_data:/data
+
+volumes:
+  transigo_postgres_data:
+  transigo_redis_data:

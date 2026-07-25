@@ -1,0 +1,64 @@
+{% extends 'layouts/landing.html' %}
+{% load lucide %}
+
+{% block title %}À propos — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Découvrez la mission de {{ SITE_NAME }} : rendre la mobilité en Haïti plus simple, plus sûre et plus accessible.{% endblock %}
+
+{% block content %}
+
+{% include 'components/page_header.html' with eyebrow='Notre histoire' title='Repenser la mobilité en Haïti' subtitle="TransiGo connecte chaque jour des milliers de passagers à des chauffeurs vérifiés, partout où la ville en a besoin." %}
+
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-3xl px-6 lg:px-8">
+    <h2 class="text-2xl font-bold text-brand-text sm:text-3xl">Notre mission</h2>
+    <p class="mt-4 text-brand-text-secondary">
+      {{ SITE_NAME }} est né d'un constat simple : se déplacer en ville devrait être facile, rapide et sécurisé,
+      sans négociation ni incertitude. Nous connectons les passagers à un réseau de chauffeurs vérifiés,
+      avec un suivi en temps réel et des tarifs transparents, pour redonner confiance dans chaque trajet.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      <div class="card p-6">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+          {% lucide 'shield-check' 'w-5 h-5' %}
+        </div>
+        <h3 class="mt-4 font-semibold text-brand-text">Sécurité</h3>
+        <p class="mt-2 text-sm text-brand-text-secondary">Chaque chauffeur est vérifié avant de rejoindre la plateforme.</p>
+      </div>
+      <div class="card p-6">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+          {% lucide 'zap' 'w-5 h-5' %}
+        </div>
+        <h3 class="mt-4 font-semibold text-brand-text">Simplicité</h3>
+        <p class="mt-2 text-sm text-brand-text-secondary">Réserver un trajet doit prendre quelques secondes, pas de longues minutes.</p>
+      </div>
+      <div class="card p-6">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+          {% lucide 'users' 'w-5 h-5' %}
+        </div>
+        <h3 class="mt-4 font-semibold text-brand-text">Communauté</h3>
+        <p class="mt-2 text-sm text-brand-text-secondary">Nous investissons dans les chauffeurs autant que dans les passagers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand-gray-light py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    {% include 'components/stats_bar.html' with stats=site_stats %}
+  </div>
+</section>
+
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="flex flex-col items-center gap-6 rounded-[2.5rem] border border-gray-100 bg-white p-10 text-center shadow-[0_2px_20px_rgba(31,41,55,0.06)] lg:flex-row lg:justify-between lg:text-left">
+      <div>
+        <h2 class="text-2xl font-bold text-brand-text sm:text-3xl">Envie de nous rejoindre ?</h2>
+        <p class="mt-2 text-brand-text-secondary">Que vous soyez passager ou chauffeur, {{ SITE_NAME }} vous accompagne.</p>
+      </div>
+      <a href="{% url 'pages:contact' %}" class="btn-primary shrink-0">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
